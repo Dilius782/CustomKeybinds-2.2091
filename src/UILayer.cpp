@@ -317,22 +317,20 @@ struct $modify(UILayer) {
 
         return true;
     }
-
-    void defineKeybind(std::string id, CopyableFunction<bool(bool, bool, double)> callback) {
-        // adding the events to playlayer instead
-        GJBaseGameLayer::get()->addEventListener(
-            KeybindSettingPressedEventV3(Mod::get(), std::move(id)),
-            [callback = std::move(callback)](Keybind const& keybind, bool down, bool repeat, double timestamp) {
-                return callback(down, repeat, timestamp);
-            }
-        );
+    
+    static inline bool allowKeyDownThrough = false;
+    void keyDown(cocos2d::enumKeyCodes key, double timestamp) {
+        if (key == enumKeyCodes::KEY_Escape || allowKeyDownThrough) {
+            UILayer::keyDown(key, timestamp);
+            allowKeyDownThrough = false;
+        }
     }
 
-    static inline bool allowKeyDownThrough = false;
-    void handleKeypress(cocos2d::enumKeyCodes key, bool down, double timestamp) {
+    void keyUp(cocos2d::enumKeyCodes key, double timestamp) {
         if (key == enumKeyCodes::KEY_Escape || allowKeyDownThrough) {
-            UILayer::handleKeypress(key, down, timestamp);
+            UILayer::keyUp(key, timestamp);
             allowKeyDownThrough = false;
         }
     }
 };
+
