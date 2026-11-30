@@ -280,13 +280,15 @@ struct $modify(EditorUI) {
     bool isTopLevel() {
         if (CCIMEDispatcher::sharedDispatcher()->hasDelegate()) return false;
 
-        if (auto handler = static_cast<CCKeyboardHandler*>(CCKeyboardDispatcher::get()->m_pDelegates->lastObject())) {
-            // fix the pointer for comparison
-            return static_cast<CCKeyboardDelegate*>(this) == handler->m_pDelegate;
+        auto scene = CCDirector::sharedDirector()->getRunningScene();
+        auto lel = LevelEditorLayer::get();
+        if (scene && lel && scene->getChildrenCount() > 0) {
+            return scene->getChildren()->lastObject() == lel;
         }
 
         return true;
     }
+
 
     void defineKeybind(std::string id, CopyableFunction<bool(bool, bool, double)> callback) {
         this->addEventListener(
