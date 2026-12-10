@@ -22,10 +22,10 @@ jobs:
             os: ubuntu-latest
             target: Android64
           - name: macOS
-            os: macos-latest
+            os: macos-15
             target: MacOS
           - name: iOS
-            os: macos-latest
+            os: macos-15
             target: iOS
 
     name: ${{ matrix.config.name }}
